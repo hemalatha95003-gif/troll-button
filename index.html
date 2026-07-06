@@ -1,38 +1,56 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Troll Button 😂</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catch Me If You Can 😂</title>
 
-<style>
-body{
-    margin:0;
-    background:#222;
-    overflow:hidden;
-    font-family:Arial;
-}
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
 
-h1{
-    text-align:center;
-    color:white;
-    margin-top:40px;
-}
+        body{
+            background:#222;
+            font-family:Arial, sans-serif;
+            overflow:hidden;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:flex-start;
+        }
 
-button{
-    position:absolute;
-    width:140px;
-    height:55px;
-    font-size:18px;
-    border:none;
-    border-radius:30px;
-    background:#ff4081;
-    color:white;
-    cursor:pointer;
-    transition:0.15s;
-}
-</style>
+        h1{
+            color:white;
+            margin-top:40px;
+            text-align:center;
+            width:100%;
+            font-size:30px;
+            position:absolute;
+        }
 
+        #btn{
+            position:absolute;
+            width:160px;
+            height:60px;
+            border:none;
+            border-radius:30px;
+            background:#ff4081;
+            color:white;
+            font-size:20px;
+            cursor:pointer;
+            transition:0.15s;
+            box-shadow:0 0 15px rgba(255,64,129,.6);
+        }
+
+        #btn:hover{
+            transform:scale(1.05);
+        }
+    </style>
 </head>
+
 <body>
 
 <h1>😂 Catch Me If You Can 😂</h1>
@@ -43,20 +61,40 @@ button{
 
 const btn = document.getElementById("btn");
 
-btn.style.left = "45%";
-btn.style.top = "45%";
+// Center Button
+function centerButton(){
+    btn.style.left = (window.innerWidth - btn.offsetWidth)/2 + "px";
+    btn.style.top = (window.innerHeight - btn.offsetHeight)/2 + "px";
+}
 
-btn.addEventListener("mouseover", () => {
+centerButton();
+window.addEventListener("resize", centerButton);
 
-    const x = Math.random() * (window.innerWidth - btn.offsetWidth);
-    const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+// Move Button
+function moveButton(){
+
+    const maxX = window.innerWidth - btn.offsetWidth;
+    const maxY = window.innerHeight - btn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
 
     btn.style.left = x + "px";
     btn.style.top = y + "px";
+}
+
+// Desktop
+btn.addEventListener("mouseover", moveButton);
+
+// Mobile
+btn.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    moveButton();
 });
 
-btn.addEventListener("click", () => {
-    alert("😆 Impossible! You actually caught me!");
+// If somehow clicked
+btn.addEventListener("click", function(){
+    alert("😱 Impossible! You actually caught me! 😂🎉");
 });
 
 </script>
