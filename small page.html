@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Troll Button 😂</title>
+
+<style>
+body{
+    margin:0;
+    background:#222;
+    overflow:hidden;
+    font-family:Arial;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-top:40px;
+}
+
+button{
+    position:absolute;
+    width:140px;
+    height:55px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:#ff4081;
+    color:white;
+    cursor:pointer;
+    transition:0.15s;
+}
+</style>
+
+</head>
+<body>
+
+<h1>😂 Catch Me If You Can 😂</h1>
+
+<button id="btn">Click Me 😜</button>
+
+<script>
+
+const btn = document.getElementById("btn");
+
+btn.style.left = "45%";
+btn.style.top = "45%";
+
+btn.addEventListener("mouseover", () => {
+
+    const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+});
+
+btn.addEventListener("click", () => {
+    alert("😆 Impossible! You actually caught me!");
+});
+
+</script>
+
+</body>
+</html>
